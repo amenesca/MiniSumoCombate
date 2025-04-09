@@ -1,13 +1,13 @@
-#define L_ESQ 6 // D3
-#define L_DIR 5 // D2
-#define SHRP 21 // A2
-#define PWMDIR 13 // D10
-#define PWMESQ 14 // D11
-#define ESQ_1 10 // D7
-#define ESQ_2 11 // D8
-#define DIR_1 15 // D12
-#define DIR_2 7 // D4
-#define liga 20 //A1 aço
+#define L_ESQ 3 // D3
+#define L_DIR 2 // D2
+#define SHRP A2 // A2
+#define PWMDIR 10 // D10
+#define PWMESQ 11 // D11
+#define ESQ_1 7 // D7
+#define ESQ_2 8 // D8
+#define DIR_1 12 // D12
+#define DIR_2 4 // D4
+#define liga A1 //A1
 
 // qual motor tá andando // potencia // direção // delay
 // 1 direita // 0 esquerda // 1 frente // 0 recuar
@@ -49,6 +49,11 @@ void motorDirRecuar(int potencia, int deLA)
   controlMotor(1, 0, potencia, deLA);
 }
 
+bool sensorSHRP(int v1)
+{
+  return(analogRead(v1)>310);
+}
+
 void setup()
 {
   pinMode(L_ESQ,INPUT);
@@ -72,24 +77,42 @@ void setup()
 // delay(t);
 // }
 
-bool sensorSHRP(int v1)
+void fugirBordaDeLadinho()
 {
-  return(analogRead(v1)>310);
+  
+}
+
+void fugirBordaNaRezinha()
+{
+  
+}
+
+void ModoFullPistola()
+{
+  
 }
 
 void loop()
 {
   int linha = digitalRead(L_DIR) + digitalRead(L_ESQ)*2;
   int sensor = sensorSHRP(SHRP);
+  // estado 0 - padrão(procura) | estado 1 - esquerdo fora | estado 2 - direito fora | estado 3 - dois foras | estado 4 - modo ataque
+  // pensando em executar ações baseado no estado do froggers e usar condições com millis() para definir um tempo para cada ação
+  short int estadoFroggers = 0;
+  // usar essas variáveis para o caso de usar millis()
+  long int tempoRecuo = 0;
+  long int tempoGiro = 0;
+  long int tempoAtaque = 0;
+  
   Serial.println(linha);
-
+  
   switch (linha)
   {
-    case 1://esquerdo fora
+    case 1: //esquerdo fora
       motorEsqRecuar(255,0);
       motorDirRecuar(127,0);
     break;
-    case 2:// direito fora
+    case 2: // direito fora
       motorEsqRecuar(127,0);
       motorDirRecuar(255,0);
     break;
