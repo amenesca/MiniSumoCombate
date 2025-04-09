@@ -8,12 +8,10 @@
 #define DIR_1 15 // D12
 #define DIR_2 7 // D4
 #define liga 20 //A1 aço
-// qual motor tá andando // potencia // direção
-// 1 direita
-// 0 esquerda
-// 1 frente * verdade
-// 0 frente * mentira
-void CorrerMuito(bool motor, bool direction, int potencia, int delA)
+
+// qual motor tá andando // potencia // direção // delay
+// 1 direita // 0 esquerda // 1 frente // 0 recuar
+void controlMotor(bool motor, bool direction, int potencia, int delA)
 {
   if (motor) // direita
   {
@@ -29,6 +27,26 @@ void CorrerMuito(bool motor, bool direction, int potencia, int delA)
     analogWrite(PWMESQ, potencia);
   }
   delay(delA);
+}
+
+void motorEsqAvancar(int potencia,int deLA)
+{
+  controlMotor(0, 1, potencia, deLA);
+}
+
+void motorEsqRecuar(int potencia,int deLA)
+{
+  controlMotor(0, 0, potencia, deLA);
+}
+
+void motorDirAvancar(int potencia, int deLA)
+{
+  controlMotor(1, 1, potencia, deLA);
+}
+
+void motorDirRecuar(int potencia, int deLA)
+{
+  controlMotor(1, 0, potencia, deLA);
 }
 
 void setup()
@@ -65,32 +83,32 @@ void loop()
   int sensor = sensorSHRP(SHRP);
   Serial.println(linha);
 
-  switch (linha) {
+  switch (linha)
+  {
     case 1://esquerdo fora
-      CorrerMuito(1,0,0,0);
-      CorrerMuito(0,0,0,0);
+      motorEsqRecuar(255,0);
+      motorDirRecuar(127,0);
     break;
     case 2:// direito fora
-        CorrerMuito(1,0,0,0);
-        CorrerMuito(0,0,0,0);
+      motorEsqRecuar(127,0);
+      motorDirRecuar(255,0);
     break;
     case 3:// todos na arena, felicidade ATAQUE
-        switch (sensorSHRP(SHRP)) // chamar a função aqui ?
-        {
-          case 1: //positive to cocaine
-          CorrerMuito(1,1,127,0);
-          CorrerMuito(0,1,127,0);
-          break;
-          case 0: //negative to cocaine
-          CorrerMuito(1,0,0,0);
-          CorrerMuito(0,0,0,0);
-          break;
-        }
+      switch (sensorSHRP(SHRP)) // chamar a função aqui ?
+      {
+        case 1: //positive to cocaine
+          motorEsqAvancar(255,0);
+          motorDirAvancar(255,0);
+        break;
+        case 0: //negative to cocaine
+          motorEsqAvancar(200,0);
+          motorDirAvancar(255,0);
+        break;
+      }
     break;
-    default://FUnDEU
-        CorrerMuito(1,0,127,50);
-        CorrerMuito(0,0,127,50);
-
+    default: // Dois fora da arena, FUNDEU
+      motorEsqRecuar(255,0);
+      motorDirRecuar(255,0);
     break;
   }
 }
