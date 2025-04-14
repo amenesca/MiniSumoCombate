@@ -9,7 +9,16 @@
 #define DIR_2 4 // D4
 #define liga A1 //A1
 
-void motor(vdir, vesq){
+unsigned long baseMillis = 0;
+
+struct Velocidades {
+	int Esq;
+	int Dir;
+};
+
+
+void motor(int vdir,int vesq)
+{
 	if (vdir>0)
 	{
 		digitalWrite(DIR_1, 0);
@@ -43,6 +52,45 @@ bool sensorSHRP(int v1)
 	return(analogRead(v1)>310);
 }
 
+Velocidades LogicaFuga(bool* modoFuga, int ladoSensor)
+{
+	unsigned long tempoDecorrido = millis() - baseMillis;
+	Velocidades vels;
+
+	if (tempoDecorrido < 500)  // testar velocidades depois
+	{
+		vels.Esq = -255;
+		vels.Dir = -255;
+		*modoFuga = 1;
+	}
+	else if (tempoDecorrido < 1000)
+	{
+		if (ladoSensor == 0)
+		{
+			vels.Esq = -255; 
+			vels.Dir = 255;
+		}
+		else if (ladoSensor == 1)
+		{
+			vels.Esq = -255;
+			vels.Dir = 155;
+		}
+		else if (ladoSensor == 2)
+		{
+			vels.Esq = 155;
+			vels.Dir = -255;
+		}
+		*modoFuga = 1;
+	}
+	else
+	{
+		baseMillis = millis();
+		*modoFuga = 0;
+	}
+
+	return(vels);
+}
+
 void setup()
 {
 	pinMode(L_ESQ,INPUT);
@@ -56,76 +104,47 @@ void setup()
 	pinMode(DIR_2,OUTPUT);
 	pinMode(liga,INPUT);
 	Serial.begin(9600);
-}
-
-// void mov(int VDIR_A,int VDIR_B,int VESQ_A,int VESQ_B, int t){
-// analogWrite(MDIR_A,VDIR_A);
-// analogWrite(MDIR_B,VDIR_B);
-// analogWrite(MESQ_A,VESQ_A);
-// analogWrite(MESQ_B,VESQ_B);
-// delay(t);
-// }
-
-void fugirBordaDeLadinho()
-{
-
-}
-
-void fugirBordaNaRezinha()
-{
-
-}
-
-void ModoFullPistola()
-{
-
+	baseMillis = millis();
 }
 
 void loop()
 {
 	int linha = digitalRead(L_DIR) + digitalRead(L_ESQ)*2;
 	int sensor = sensorSHRP(SHRP);
-	// estado 0 - padrão(procura) | estado 1 - esquerdo fora | estado 2 - direito fora | estado 3 - dois foras | estado 4 - modo ataque
-	// pensando em executar ações baseado no estado do froggers e usar condições com millis() para definir um tempo para cada ação
-	short int estadoFroggers = 0;
-	// usar essas variáveis para o caso de usar millis()
-	long int tempoRecuo = 0;
-	long int tempoGiro = 0;
-	long int tempoAtaque = 0;
+
+	static int last_memoria = 0;
+	static bool modoFuga = 0;
+	Velocidades Vels;
 
 	Serial.println(linha);
 	// estado: memoria da linha, caso detecte a linha na esquerda fazer
 	// a busca pra direita para evitar a linha 
-	int last_memoria
-	switch (linha)
+	if (modoFuga == 1 || linha != 3)
+			Vels = LogicaFuga(&modoFuga, linha);
+	else
 	{
-		case 1: //esquerdo fora
-//			velEsq = -255;
-//			velDir = -200;
-			last_memoria = 1;
-		break;
-		case 2: // direito fora
-			last_memoria = 2;
-		break;
-		case 3:// todos na arena, felicidade ATAQUE
-			switch (sensorSHRP(SHRP)) // chamar a função aqui ?
-			{
-				case 1: //positive to cocaine
-
-				break;
-				case 0: //negative to cocaine
-					motor(100,-100);
-						if(last_memoria == 1){
-							//ultima dectecção na esquerda, buscar na direita
-						}
-						else if(last_memoria == 2){
-					  //ultima dectecção na direita, buscar na esquerda
-						}
+		switch (sensorSHRP(SHRP)) // chamar a função aqui ?
+		{
+			case 1: //positive to cocaine
+				Vels.Esq = 255;
+				Vels.Dir = 255;
+			break;
+			case 0: //negative to cocaine
+				if (modoFuga == 0)
+				{
+					Vels.Dir = 100;
+					Vels.Esq = -100;
+				}
+				if(last_memoria == 1)
+				{
+					//ultima dectecção na esquerda, buscar na direita
+				}
+				else if(last_memoria == 2)
+				{
+					//ultima dectecção na direita, buscar na esquerda
+				}
 			break;
 		}
-		break;
-		default: // Dois fora da arena, FUNDEU
-
-		break;
-		
+	}
+	motor(Vels.Dir,Vels.Esq);
 }
