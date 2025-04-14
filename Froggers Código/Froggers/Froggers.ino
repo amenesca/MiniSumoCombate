@@ -54,6 +54,12 @@ bool sensorSHRP(int v1)
 
 Velocidades LogicaFuga(bool* modoFuga, int ladoSensor)
 {
+	static bool start = 1;
+	if (start == 1)
+	{
+		baseMillis = millis();
+		start = 0;
+	}
 	unsigned long tempoDecorrido = millis() - baseMillis;
 	Velocidades vels;
 
@@ -65,17 +71,17 @@ Velocidades LogicaFuga(bool* modoFuga, int ladoSensor)
 	}
 	else if (tempoDecorrido < 1000)
 	{
-		if (ladoSensor == 0)
+		if (ladoSensor == 0) // dois foras
 		{
 			vels.Esq = -255; 
 			vels.Dir = 255;
 		}
-		else if (ladoSensor == 1)
+		else if (ladoSensor == 1) // esquerda fora
 		{
 			vels.Esq = -255;
 			vels.Dir = 155;
 		}
-		else if (ladoSensor == 2)
+		else if (ladoSensor == 2) // direita fora
 		{
 			vels.Esq = 155;
 			vels.Dir = -255;
@@ -84,7 +90,7 @@ Velocidades LogicaFuga(bool* modoFuga, int ladoSensor)
 	}
 	else
 	{
-		baseMillis = millis();
+		start = 1;
 		*modoFuga = 0;
 	}
 
@@ -104,7 +110,6 @@ void setup()
 	pinMode(DIR_2,OUTPUT);
 	pinMode(liga,INPUT);
 	Serial.begin(9600);
-	baseMillis = millis();
 }
 
 void loop()
