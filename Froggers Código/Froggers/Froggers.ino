@@ -3,18 +3,19 @@
 #define L_ESQ 3 // D3
 #define L_DIR 2 // D2
 #define SHRP A2 // A2
-// #define PWMDIR 10 // D10
-// #define PWMESQ 11 // D11
-// #define ESQ_1 7 // D7
-// #define ESQ_2 8 // D8
-// #define DIR_1 12 // D12
-// #define DIR_2 4 // D4
+#define PWMDIR 10 // D10
+#define PWMESQ 11 // D11
+#define ESQ_1 7 // D7
+#define ESQ_2 8 // D8
+#define DIR_1 12 // D12
+#define DIR_2 4 // D4
 #define SENSOR_IR A1 //A1
 #define STDBY_DRIVER 6 // D6
 
 unsigned long baseMillis = 0;
 
-struct Velocidades {
+struct Velocidades
+{
 	int Esq;
 	int Dir;
 };
@@ -25,33 +26,33 @@ Velocidades Vels;
 IRrecv irrecv(SENSOR_IR);
 decode_results results;
 
-// void motor(int vdir,int vesq)
-// {
-// 	if (vdir>0)
-// 	{
-// 		digitalWrite(DIR_1, 0);
-// 		digitalWrite(DIR_2, 1);
-// 		analogWrite(PWMDIR, vdir);
-// 	}
-// 	else if (vdir < 0)
-// 	{
-// 		digitalWrite(DIR_1, 1);
-// 		digitalWrite(DIR_2, 0);
-// 		analogWrite(PWMDIR, (-1)*vdir);
-// 	}
-// 	if (vesq>0)
-// 	{	
-// 		digitalWrite(ESQ_1, 0);
-// 		digitalWrite(ESQ_2, 1);
-// 		analogWrite(PWMESQ, vesq);
-// 	}
-// 	else if (vesq < 0)
-// 	{
-// 		digitalWrite(ESQ_1, 1);
-// 		digitalWrite(ESQ_2, 0);
-// 		analogWrite(PWMESQ, (-1)*vesq);
-// 	}
-// }
+void motor(int vdir,int vesq)
+{
+	if (vdir>0)
+	{
+		digitalWrite(DIR_1, 0);
+		digitalWrite(DIR_2, 1);
+		analogWrite(PWMDIR, vdir);
+	}
+	else if (vdir < 0)
+	{
+		digitalWrite(DIR_1, 1);
+		digitalWrite(DIR_2, 0);
+		analogWrite(PWMDIR, (-1)*vdir);
+	}
+	if (vesq>0)
+	{	
+		digitalWrite(ESQ_1, 0);
+		digitalWrite(ESQ_2, 1);
+		analogWrite(PWMESQ, vesq);
+	}
+	else if (vesq < 0)
+	{
+		digitalWrite(ESQ_1, 1);
+		digitalWrite(ESQ_2, 0);
+		analogWrite(PWMESQ, (-1)*vesq);
+	}
+}
 
 // qual motor tá andando // potencia // direção // delay
 // 1 direita // 0 esquerda // 1 frente // 0 recuar
@@ -62,15 +63,16 @@ bool sensorSHRP(int v1)
 
 void LogicaFuga(bool* modoFuga, int ladoSensor)
 {
-	static bool start = 1;
-	if (start == 1)
+	static bool start = 1; // static faz com que essa variavel só receba 1 uma vez aqui
+	if (start == 1) // só restarta o timer quando start == 1
 	{
 		baseMillis = millis();
-		start = 0;
+		start = 0; // não vai voltar aqui a não ser que start volte a ser 1
 	}
 	unsigned long tempoDecorrido = millis() - baseMillis;
 
-	if (tempoDecorrido < 500)  // testar velocidades depois
+	// para a condição lógica funcionar é necessário que o primeiro tempo seja sempre menor
+	if (tempoDecorrido < 500)  // testar velocidades depois, testar tempo tbm 
 	{
 		Vels.Esq = -255;
 		Vels.Dir = -255;
@@ -97,8 +99,8 @@ void LogicaFuga(bool* modoFuga, int ladoSensor)
 	}
 	else
 	{
-		start = 1;
-		*modoFuga = 0;
+		start = 1; // start volta a ser 1
+		*modoFuga = 0; // sai do modo fuga
 	}
 }
 
@@ -108,18 +110,20 @@ void setup()
 	pinMode(L_ESQ,INPUT);
 	pinMode(L_DIR,INPUT);
 	pinMode(SHRP,INPUT);
+
   // iniciar sensor ir
   IrReceiver.begin(SENSOR_IR);
 	 
   // setup driver motor
   pinMode(STDBY_DRIVER, OUTPUT);
-  // pinMode(PWMESQ,OUTPUT);
-	// pinMode(ESQ_1,OUTPUT);
-	// pinMode(ESQ_2,OUTPUT);
-  // pinMode(PWMDIR,OUTPUT);
-	// pinMode(DIR_1,OUTPUT);
-	// pinMode(DIR_2,OUTPUT);
+  pinMode(PWMESQ,OUTPUT);
+	pinMode(ESQ_1,OUTPUT);
+	pinMode(ESQ_2,OUTPUT);
+  pinMode(PWMDIR,OUTPUT);
+	pinMode(DIR_1,OUTPUT);
+	pinMode(DIR_2,OUTPUT);
 	
+  // iniciar com o driver desligado
   digitalWrite(STDBY_DRIVER, LOW);
 
 	Serial.begin(9600);
@@ -165,53 +169,55 @@ void loop()
       if (botao == 1 || botao == 12)
       {
         ligado = 1;
-        digitalWrite(STDBY_DRIVER, HIGH);
+        digitalWrite(STDBY_DRIVER, HIGH); // testando se o stdby vai ligar o motor
       }
       else if (botao == 2 || botao == 24)
       {
         ligado = 0;
-        digitalWrite(STDBY_DRIVER, LOW);
+        digitalWrite(STDBY_DRIVER, LOW); // testando se o stdby vai desligar o motor
       }
     }
     IrReceiver.resume(); // Liberar para o próximo sinal 
   }
-	//Serial.println(linha);
-	// estado: memoria da linha, caso detecte a linha na esquerda fazer
-	// a busca pra direita para evitar a linha 
-	// if (ligado)
-  // {
-  //   if (modoFuga == 1 || linha != 3)
-  //       LogicaFuga(&modoFuga, linha);
-  //   else
-  //   {
-  //     switch (sensorSHRP(SHRP)) // chamar a função aqui ?
-  //     {
-  //       case 1: //positive to cocaine
-  //         Vels.Esq = 255;
-  //         Vels.Dir = 255;
-  //       break;
-  //       case 0: //negative to cocaine
-  //         if (modoFuga == 0)
-  //         {
-  //           Vels.Dir = 200;
-  //           Vels.Esq = -200;
-  //         }
-  //         if(last_memoria == 1)
-  //         {
-  //           //ultima dectecção na esquerda, buscar na direita
-  //         }
-  //         else if(last_memoria == 2)
-  //         {
-  //           //ultima dectecção na direita, buscar na esquerda
-  //         }
-  //       break;
-  //     }
-  //   }
-  // }
-  // else
-  // {
-  //   Vels.Esq = 0;
-  //   Vels.Dir = 0;
-  // }
-  //   motor(Vels.Dir,Vels.Esq);
+	Serial.println(linha);
+
+	if (ligado)
+  {
+    if (modoFuga == 1 || linha != 3)
+        LogicaFuga(&modoFuga, linha);
+    else
+    {
+      switch (sensorSHRP(SHRP)) // chamar a função aqui ?
+      {
+        case 1: //positive to cocaine
+          if (modoFuga == 0) // só faz algo se estiver fora da borda
+          {
+            Vels.Esq = 255;
+            Vels.Dir = 255;
+          }
+        break;
+        case 0: //negative to cocaine
+          if (modoFuga == 0) // só faz algo se estiver fora da borda
+          {
+            Vels.Dir = 200; // velocidades de teste
+            Vels.Esq = -200;
+            if(last_memoria == 1)  // falta implementar essa ideia
+            {
+              //ultima dectecção na esquerda, buscar na direita
+            }
+            else if(last_memoria == 2)
+            {
+              //ultima dectecção na direita, buscar na esquerda
+            }
+          }
+        break;
+      }
+    }
+  }
+  else
+  {
+    Vels.Esq = 0;
+    Vels.Dir = 0;
+  }
+   motor(Vels.Dir,Vels.Esq);
 }
