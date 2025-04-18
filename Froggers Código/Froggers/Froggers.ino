@@ -1,15 +1,15 @@
 #include <IRremote.h>
 
-#define L_ESQ 3 // D3
+#define L_ESQ 5 // D3 -> D5
 #define L_DIR 2 // D2
 #define SHRP A2 // A2
 #define PWMDIR 10 // D10
-#define PWMESQ 11 // D11
+#define PWMESQ 9 // D11 -> D9 
 #define ESQ_1 7 // D7
 #define ESQ_2 8 // D8
 #define DIR_1 12 // D12
 #define DIR_2 4 // D4
-#define SENSOR_IR A1 //A1
+#define SENSOR_IR 3 // A1 -> D3
 #define STDBY_DRIVER 6 // D6
 
 unsigned long baseMillis = 0;
@@ -26,31 +26,31 @@ Velocidades Vels;
 IRrecv irrecv(SENSOR_IR);
 decode_results results;
 
-void motor(int vdir,int vesq)
+void mot(int v_dir,int v_esq)
 {
-	if (vdir>0)
-	{
-		digitalWrite(DIR_1, 0);
-		digitalWrite(DIR_2, 1);
-		analogWrite(PWMDIR, vdir);
-	}
-	else if (vdir < 0)
-	{
-		digitalWrite(DIR_1, 1);
-		digitalWrite(DIR_2, 0);
-		analogWrite(PWMDIR, (-1)*vdir);
-	}
-	if (vesq>0)
-	{	
-		digitalWrite(ESQ_1, 0);
-		digitalWrite(ESQ_2, 1);
-		analogWrite(PWMESQ, vesq);
-	}
-	else if (vesq < 0)
-	{
-		digitalWrite(ESQ_1, 1);
-		digitalWrite(ESQ_2, 0);
-		analogWrite(PWMESQ, (-1)*vesq);
+ 	if (v_dir>0)
+ 	{
+ 		digitalWrite(DIR_1, 0);
+ 		digitalWrite(DIR_2, 1);
+ 		analogWrite(PWMDIR, v_dir);
+ 	}
+ 	else if (v_dir < 0)
+ 	{
+ 		digitalWrite(DIR_1, 1);
+ 		digitalWrite(DIR_2, 0);
+ 		analogWrite(PWMDIR, (-1)*v_dir);
+ 	}
+ 	if (v_esq>0)
+ 	{	
+ 		digitalWrite(ESQ_1, 0);
+ 		digitalWrite(ESQ_2, 1);
+ 		analogWrite(PWMESQ, v_esq);
+ 	}
+ 	else if (v_esq < 0)
+ 	{
+ 		digitalWrite(ESQ_1, 1);
+ 		digitalWrite(ESQ_2, 0);
+ 		analogWrite(PWMESQ, (-1)*v_esq);
 	}
 }
 
@@ -134,7 +134,6 @@ void setup()
 
 void loop()
 {
-  static bool ligado = 0;
   int botao;
 	
   int linha = digitalRead(L_DIR) + digitalRead(L_ESQ)*2;
@@ -168,12 +167,10 @@ void loop()
 
       if (botao == 1 || botao == 12)
       {
-        ligado = 1;
         digitalWrite(STDBY_DRIVER, HIGH); // testando se o stdby vai ligar o motor
       }
       else if (botao == 2 || botao == 24)
       {
-        ligado = 0;
         digitalWrite(STDBY_DRIVER, LOW); // testando se o stdby vai desligar o motor
       }
     }
@@ -181,8 +178,6 @@ void loop()
   }
 	Serial.println(linha);
 
-	if (ligado)
-  {
     if (modoFuga == 1 || linha != 3)
         LogicaFuga(&modoFuga, linha);
     else
@@ -213,11 +208,5 @@ void loop()
         break;
       }
     }
-  }
-  else
-  {
-    Vels.Esq = 0;
-    Vels.Dir = 0;
-  }
    motor(Vels.Dir,Vels.Esq);
 }
