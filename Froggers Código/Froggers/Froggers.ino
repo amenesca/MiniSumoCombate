@@ -1,16 +1,16 @@
 #include <IRremote.h>
 
-#define L_ESQ 5 // D3 -> D5
+#define L_ESQ 4 // D4 // era para ser d3 no esquematico
 #define L_DIR 2 // D2
-#define SHRP A2 // A2
-#define PWMDIR 10 // D10
-#define PWMESQ 9 // D11 -> D9 
-#define ESQ_1 7 // D7
-#define ESQ_2 8 // D8
-#define DIR_1 12 // D12
-#define DIR_2 4 // D4
-#define SENSOR_IR 3 // A1 -> D3
-#define STDBY_DRIVER 6 // D6
+#define SHRP A0 // A0
+#define PWMDIR 5 // D5
+#define PWMESQ 6 // D6
+#define ESQ_1 8 // D8
+#define ESQ_2 7 // D7
+#define DIR_1 9 // D9
+#define DIR_2 10 // D10
+#define RECEPTOR_IR 3 // D3 // era para ser a6 de acordo com esquematico mas não funfou
+//#define STDBY_DRIVER 11 // D11 // não tem no esquematico 
 
 unsigned long baseMillis = 0;
 
