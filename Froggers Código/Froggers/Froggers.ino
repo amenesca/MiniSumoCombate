@@ -21,16 +21,21 @@ VL53L0X VLesq, VLdir;
 #define Sensor1_endereco 42
 #define Sensor2_endereco 43
 
-unsigned long baseMillis = 0;
-
+// **** VLX **** //
 int dir = 1;
 int esq = 0;
+// ************* //
 
+// **** mot **** //
 int velEsq = 0;
 int velDir = 0;
+// ************* //
 
-int start = 1; // comentar/descomentar
-int modoFuga = 0; // comentar/descomentar
+// **** logicaFuga **** //
+unsigned long baseMillis = 0;
+int start = 1;
+int modoFuga = 0;
+// ******************** //
 
 void mot(int v_dir,int v_esq)
 {
@@ -61,12 +66,14 @@ void mot(int v_dir,int v_esq)
 	}
 }
 
-// qual motor tá andando // potencia // direção // delay
-// 1 direita // 0 esquerda // 1 frente // 0 recuar
-
-void LogicaFuga(/*bool* modoFuga,*/ int ladoSensor, int* last_memoria)
+// ******************************************************************** //
+// Controla a lógica de fuga quando o robô detecta a borda da arena
+// Parâmetros:
+// - modoFuga: Ponteiro para indicar se o robô está no modo de fuga
+// - ladoSensor: Indica qual sensor de linha detectou a borda (0: ambos, 1: esquerda, 2: direita)
+// - last_memoria: Ponteiro para armazenar a última direção de fuga
+void LogicaFuga(int ladoSensor, int* last_memoria)
 {
-//	static bool start = 1; // static faz com que essa variavel só receba 1 uma vez aqui
 	static int linha = 0;
 	if (start == 1) // só restarta o timer quando start == 1
 	{
@@ -76,22 +83,12 @@ void LogicaFuga(/*bool* modoFuga,*/ int ladoSensor, int* last_memoria)
     modoFuga = 1;
 	}
 	unsigned long tempoDecorrido = millis() - baseMillis;
+
 	//Serial.print("TEmpo decorrido: ");
 	//Serial.println(tempoDecorrido);
 	//Serial.print("linha: ");
 	//Serial.println(ladoSensor);
 
-	// para a condição lógica funcionar é necessário que o primeiro tempo seja sempre menor
-  /*
-  if (tempoDecorrido < 10)
-  {
-    digitalWrite(DIR_1,HIGH);
- 		digitalWrite(DIR_2,HIGH);
-    digitalWrite(ESQ_1,HIGH);
- 		digitalWrite(ESQ_2,HIGH);
-  }
-	else 
-  */
   if (tempoDecorrido < 280)  //200 tava bom
 	{
     velDir = -220;
