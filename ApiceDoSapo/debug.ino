@@ -19,3 +19,10 @@ void debugLogicaFuga(unsigned long tempoDecorrido, int lado)
   Serial.println(lado);
 }
 // *************************************************** //
+
+// ************** Debug IrReceiver() **************** //
+void debugIrReceiver(int botao)
+{
+  Serial.print("Botao recebido: ");
+  Serial.println(botao);
+}

@@ -33,8 +33,7 @@ void IRreceiver()
     if (IrReceiver.decodedIRData.protocol != UNKNOWN)
     {
       int botao = IrReceiver.decodedIRData.command;
-      //Serial.print("Botao recebido: ");
-      //Serial.println(botao);
+      // debugIrReceiver(botao);
 
       if (botao == 1 || botao == 12)
       {

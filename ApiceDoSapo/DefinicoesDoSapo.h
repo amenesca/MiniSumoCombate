@@ -53,8 +53,9 @@ bool testarQRE(int qre);
 void IRreceiver();
 bool sensorSHRP(int v1);
 void LogicaFuga();
-void debugSensoresSapo();
+void debugSensoresSapo(int botao);
 void debugLogicaFuga(unsigned long tempoDecorrido, int lado);
+void debugIrReceiver();
 void mot(int v_dir,int v_esq);
 // *********************** Declaracao de Funcoes *********************** //
 
