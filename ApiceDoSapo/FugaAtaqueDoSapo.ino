@@ -23,13 +23,13 @@ void LogicaFuga()
 	// debugLogicaFuga(tempoDecorrido, ladoSensor);
 /* ---------------DEBUG ---------------- */
 
-  if (tempoDecorrido < 280)  // 280 ta bom
+  if (tempoDecorrido < 180)  // 280 ta bom
 	{
-    velDir = -220;
-    velEsq = -220;
+    velDir = -180;
+    velEsq = -180;
 		modoFuga = 1;
 	}
-	else if (tempoDecorrido < 600) // 600 ta bom
+	else if (tempoDecorrido < 500) // 600 ta bom
 	{
 		if (linha == 0) // dois foras
 		{

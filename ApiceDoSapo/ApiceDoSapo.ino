@@ -21,8 +21,8 @@ void setup()
   VLdir.init();
   VLesq.init();
   //Serial.println("dps vl init"); // debug
-  VLdir.setTimeout(15);
-  VLesq.setTimeout(15);
+  VLdir.setTimeout(10);
+  VLesq.setTimeout(10);
 
   VLdir.startContinuous();
   VLesq.startContinuous();

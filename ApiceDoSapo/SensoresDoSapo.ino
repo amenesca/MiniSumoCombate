@@ -26,8 +26,9 @@ bool sensorSHRP(int v1)
 	return(analogRead(v1)>200);//analogRead(v1)>200
 }
 
-void IRreceiver(){
-if (IrReceiver.decode())
+void IRreceiver()
+{
+  if (IrReceiver.decode())
   {
     if (IrReceiver.decodedIRData.protocol != UNKNOWN)
     {

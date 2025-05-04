@@ -20,28 +20,42 @@
 #define QRE_DIR A1
 #define SHRP A2
 #define RECEPTOR_IR 12
+// ***** Sensores *****  //
 
 // ******* Config VLs ******* //
 VL53L0X VLesq, VLdir;
 #define XSHUT_Sensor1 10
 #define Sensor1_endereco 42
 #define Sensor2_endereco 43
+// ******* Config VLs ******* //
 
-// **** VLX() **** //
+// **** variaveis VLX() **** //
 int dir = 1;
 int esq = 0;
-// ************* //
+// *************** //
 
-// **** mot() **** //
+// **** variaveis mot() **** //
 int velEsq = 0;
 int velDir = 0;
 // ************* //
 
-// ******** logicaFuga() ******** //
+// ******** variaveis logicaFuga() ******** //
 unsigned long baseMillis = 0;
 int start = 1;
 int modoFuga = 0;
 int linha = 3;
 int last_memoria = 1;
-// **************************** //
+// ****************************** //
+
+// *********************** Declaracao de Funcoes *********************** //
+bool VLX(int vl);
+bool testarQRE(int qre);
+void IRreceiver();
+bool sensorSHRP(int v1);
+void LogicaFuga();
+void debugSensoresSapo();
+void debugLogicaFuga(unsigned long tempoDecorrido, int lado);
+void mot(int v_dir,int v_esq);
+// *********************** Declaracao de Funcoes *********************** //
+
 #endif
