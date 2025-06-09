@@ -53,14 +53,19 @@ void setup()
 }
 
 void loop()
-{	
+{
+  // ******** variaveis logicaFuga() ******** //
+  static int modoFuga = 0;
+  static int linha = 3;
+  static int last_memoria = 1;
+  // *************************************** //
   linha = testarQRE(QRE_DIR) + testarQRE(QRE_ESQ)*2;
   
   IRreceiver();
   //debugSensoresSapo();
 
     if (modoFuga == 1 || linha != 3) //modo fuga = 1 ou linha = 3 significa borda
-      LogicaFuga();
+      LogicaFuga(&modoFuga, &linha, &last_memoria);
     else //dentro da arena, ativar busca ou ataque
     {
       switch (sensorSHRP(SHRP)) // a depender da detecção do sensor central (prioridade)
