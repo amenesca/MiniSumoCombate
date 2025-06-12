@@ -1,5 +1,9 @@
 #include "DefinicoesDoSapo.h"
 
+// *********** Servo *********** //
+Servo Bandeiras;
+// *********** Servo *********** //
+
 void setup()
 {
 	Serial.begin(115200);
@@ -48,7 +52,12 @@ void setup()
 	pinMode(DIR_2,OUTPUT);
   digitalWrite(STDBY_DRIVER, LOW); // iniciar com os motores desligados
 // ****** SETUP DRIVER MOTOR ****** //
-	
+
+// *********** Servo *********** //
+  Bandeiras.attach(PINO_SERVO);
+  Bandeiras.write(0);
+// *********** Servo *********** //
+
   Serial.println("fim do setup");
 }
 
@@ -61,7 +70,7 @@ void loop()
   // *************************************** //
   linha = testarQRE(QRE_DIR) + testarQRE(QRE_ESQ)*2;
   
-  IRreceiver();
+  IRreceiver(&Bandeiras);
   //debugSensoresSapo();
 
     if (modoFuga == 1 || linha != 3) //modo fuga = 1 ou linha = 3 significa borda

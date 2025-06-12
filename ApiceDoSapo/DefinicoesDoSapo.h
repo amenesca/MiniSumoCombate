@@ -4,6 +4,7 @@
 #include <IRremote.h>
 #include <Wire.h>
 #include <VL53L0X.h>
+#include <Servo.h>
 
 // **** Config motores **** //
 #define PWMDIR 5  
@@ -29,6 +30,10 @@ VL53L0X VLesq, VLdir;
 #define Sensor2_endereco 43
 // ******* Config VLs ******* //
 
+// ****** Pino Servo ****** //
+#define PINO_SERVO 9
+// ************************ //
+
 // **** variaveis VLX() **** //
 int dir = 1;
 int esq = 0;
@@ -38,14 +43,6 @@ int esq = 0;
 int velEsq = 0;
 int velDir = 0;
 // ************* //
-
-// ******** variaveis logicaFuga() ******** //
-unsigned long baseMillis = 0;
-int start = 1;
-int modoFuga = 0;
-int linha = 3;
-int last_memoria = 1;
-// ****************************** //
 
 // *********************** Declaracao de Funcoes *********************** //
 bool VLX(int vl);

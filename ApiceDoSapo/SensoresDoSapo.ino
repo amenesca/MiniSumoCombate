@@ -26,7 +26,7 @@ bool sensorSHRP(int v1)
 	return(analogRead(v1)>200);//analogRead(v1)>200
 }
 
-void IRreceiver()
+void IRreceiver(Servo* bandeiras)
 {
   if (IrReceiver.decode())
   {
@@ -38,10 +38,12 @@ void IRreceiver()
       if (botao == 1 || botao == 12)
       {
         digitalWrite(STDBY_DRIVER, HIGH); // testando se o stdby vai ligar o motor
+        bandeiras->write(90);
       }
       else if (botao == 2 || botao == 24)
       {
         digitalWrite(STDBY_DRIVER, LOW); // testando se o stdby vai desligar o motor
+        bandeiras->write(0);
       }
     }
     IrReceiver.resume(); // Liberar para o próximo sinal 
