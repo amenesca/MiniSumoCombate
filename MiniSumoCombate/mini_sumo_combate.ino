@@ -1,4 +1,4 @@
-#include "DefinicoesDoSapo.h"
+#include "Definicoes.h"
 
 // *********** Servo *********** //
 Servo Bandeiras;
@@ -71,7 +71,7 @@ void loop()
   linha = testarQRE(QRE_DIR) + testarQRE(QRE_ESQ)*2;
   
   IRreceiver(&Bandeiras);
-  //debugSensoresSapo();
+  //debugSensores();
 
     if (modoFuga == 1 || linha != 3) //modo fuga = 1 ou linha = 3 significa borda
       LogicaFuga(&modoFuga, &linha, &last_memoria);
